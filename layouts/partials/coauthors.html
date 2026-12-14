@@ -2,6 +2,7 @@
   {{- .coauthors -}}
 {{- else if .authors -}}
   {{- $me := "Štěpán Jabůrek" -}}
+  {{- $links := default (dict) hugo.Data.coauthors -}}
   {{- $leads := slice -}}
   {{- if isset . "lead" -}}
     {{- if reflect.IsSlice .lead -}}
@@ -24,22 +25,25 @@
   {{- $co := slice -}}
   {{- range .authors -}}
     {{- if ne . $me -}}
-      {{- if in $leads . -}}
-        {{- $co = $co | append (printf "%s (lead)" .) -}}
-      {{- else -}}
-        {{- $co = $co | append . -}}
-      {{- end -}}
+      {{- $url := or (index $links .) (index $links (lower .)) -}}
+      {{- $co = $co | append (dict "name" . "url" $url "isLead" (in $leads .)) -}}
     {{- end -}}
   {{- end -}}
   {{- $n := len $co -}}
   {{- if eq $n 0 -}}
     —
-  {{- else if eq $n 1 -}}
-    with {{ index $co 0 }}
-  {{- else if eq $n 2 -}}
-    with {{ index $co 0 }} and {{ index $co 1 }}
   {{- else -}}
-    with {{ delimit (first (sub $n 1) $co) ", " }}, and {{ index $co (sub $n 1) }}
+    with {{ range $i, $c := $co -}}
+      {{- if gt $i 0 -}}
+        {{- if eq $n 2 }} and {{ else if eq $i (sub $n 1) }}, and {{ else }}, {{ end -}}
+      {{- end -}}
+      {{- if $c.url -}}
+        <a href="{{ $c.url }}" rel="noopener" target="_blank">{{ $c.name }}</a>
+      {{- else -}}
+        {{ $c.name }}
+      {{- end -}}
+      {{- if $c.isLead }} (lead){{ end -}}
+    {{- end -}}
   {{- end -}}
 {{- else -}}
   —

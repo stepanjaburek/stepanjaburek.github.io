@@ -34,6 +34,12 @@ If you have a PDF, drop it into `static/files/` (e.g. `static/files/io-scapegoat
 - `"WP"` (or `"working paper"`) — shows `Working Paper, Year`
 - `"preprint"` — shows `Preprint, Venue, Year` (or `Preprint, Year`)
 
+## Add a co-author website link
+Edit `data/coauthors.yaml` and map the co-author's name (matching `data/papers.yaml` / `data/datasets.yaml`) to their URL:
+```yaml
+"Coauthor Name": "https://example.com/"
+```
+
 ## Add a dataset
 Edit `data/datasets.yaml` (automatically included in `05 · Data`):
 ```yaml

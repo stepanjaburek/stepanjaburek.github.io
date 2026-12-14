@@ -888,6 +888,23 @@ p {
   line-height: 1.45;
 }
 
+.writing-authors a,
+.writing-authors a:visited {
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--color-border);
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.writing-authors a:hover,
+.writing-authors a:visited:hover {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+}
+
 .writing-venue {
   font-family: var(--font-sans);
   font-size: 0.83rem;
