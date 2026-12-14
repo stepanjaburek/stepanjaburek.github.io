@@ -2,10 +2,33 @@
   {{- .coauthors -}}
 {{- else if .authors -}}
   {{- $me := "Štěpán Jabůrek" -}}
+  {{- $leads := slice -}}
+  {{- if isset . "lead" -}}
+    {{- if reflect.IsSlice .lead -}}
+      {{- $leads = .lead -}}
+    {{- else if eq (printf "%T" .lead) "string" -}}
+      {{- if ne .lead "" -}}
+        {{- $leads = slice .lead -}}
+      {{- end -}}
+    {{- else if eq .lead true -}}
+      {{- if and (gt (len .authors) 0) (ne (index .authors 0) $me) -}}
+        {{- $leads = slice (index .authors 0) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else if gt (len .authors) 0 -}}
+    {{- $first := index .authors 0 -}}
+    {{- if ne $first $me -}}
+      {{- $leads = slice $first -}}
+    {{- end -}}
+  {{- end -}}
   {{- $co := slice -}}
   {{- range .authors -}}
     {{- if ne . $me -}}
-      {{- $co = $co | append . -}}
+      {{- if in $leads . -}}
+        {{- $co = $co | append (printf "%s (lead)" .) -}}
+      {{- else -}}
+        {{- $co = $co | append . -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
   {{- $n := len $co -}}

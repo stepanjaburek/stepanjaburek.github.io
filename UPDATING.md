@@ -15,6 +15,7 @@ Edit `data/papers.yaml` and add an entry:
   pdf: "files/your-paper.pdf"  # if you upload the PDF below (optional)
   code: ""                   # replication code URL (optional)
   abstract: ""               # expandable abstract text (optional)
+  # lead: false              # optional override: by default, if authors[0] is a co-author, they are labeled "(lead)"; set false for alphabetical order or pass a name / list of names
 ```
 If you have a PDF, drop it into `static/files/` (e.g. `static/files/io-scapegoating-2026.pdf`) and reference it via `pdf: "files/io-scapegoating-2026.pdf"`.
 
