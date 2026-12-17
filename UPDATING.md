@@ -5,26 +5,38 @@ All edits push to `main` and auto-deploy via GitHub Actions in ~2 minutes.
 ## Add a paper
 Edit `data/papers.yaml` and add an entry:
 ```yaml
-- title: "Paper Title"
+- id: "short-slug"           # URL-safe slug for visualization links and #item-<id> anchors (optional; defaults to slugified title)
+  title: "Paper Title"
+  short_title: "Short Label" # 2–4 word hover label on the research map (optional)
   authors: ["Štěpán Jabůrek", "Coauthor Name"]
   year: 2026
-  field: "International Relations/IPE" # International Relations/IPE | Political Ideology | Methods | Science of Science | Data
+  field: "Comparative Politics & IR" # Comparative Politics & IR | Political Ideology | Methods & Data | Science of Science
   status: "WP"               # published | accepted | minor revisions | R&R | WP | preprint
   venue: ""                  # journal or preprint repository name (optional)
   link: ""                   # DOI or external URL (optional)
   pdf: "files/your-paper.pdf"  # if you upload the PDF below (optional)
   code: ""                   # replication code URL (optional)
-  abstract: ""               # expandable abstract text (optional)
+  abstract: ""               # expandable abstract text in the table drawer (optional)
+  summary: ""                # concise 1-sentence summary shown in the research map popover (optional)
+  tags: ["IR", "NLP"]        # topic/method tags shown as popover chips (fallback for edges only if `related:` is omitted) (optional)
+  related: ["other-item-id"] # explicit IDs of linked papers/datasets; controls the edges drawn on the research map (optional)
   # lead: false              # optional override: by default, if authors[0] is a co-author, they are labeled "(lead)"; set false for alphabetical order or pass a name / list of names
 ```
 If you have a PDF, drop it into `static/files/` (e.g. `static/files/io-scapegoating-2026.pdf`) and reference it via `pdf: "files/io-scapegoating-2026.pdf"`.
 
 ### Contribution fields (`field:`)
-- `"International Relations/IPE"` (or `"IPE"`) — `01 · International Relations/IPE`
-- `"Political Ideology"` — `02 · Political Ideology`
-- `"Methods"` — `03 · Methods`
-- `"Science of Science"` — `04 · Science of Science`
-- `"Data"` — `05 · Data`
+- `"Comparative Politics & IR"` (legacy aliases `"IR"`, `"Comparative Politics"`, `"International Relations/IPE"`, `"IR/IPE"`, `"IPE"`, `"EU/IR"` also map here) — `01 · Comparative Politics & IR` (`#field-comparative-politics-ir`)
+- `"Political Ideology"` — `02 · Political Ideology` (`#field-political-ideology`)
+- `"Methods & Data"` (legacy aliases `"Methods"`, `"Data"` also map here) — `03 · Methods & Data` (`#field-methods-data`)
+- `"Science of Science"` — `04 · Science of Science` (`#field-science-of-science`)
+
+### Optional research map keys
+Both `data/papers.yaml` and `data/datasets.yaml` support these optional fields used by the interactive research visualization:
+- `id`: short URL-safe slug (e.g. `discipline-of-office`); used for cross-references in `related` and row anchors (`#item-<id>`).
+- `short_title`: concise 2–4 word label shown on hover in the visualization.
+- `summary`: 1-sentence plain-text overview displayed in the map popover (kept separate from the longer `abstract` / `description` drawer).
+- `tags`: list of topic/method tags (e.g. `["IR", "parliamentary-text", "NLP"]`) displayed as popover chips (and used as an automatic edge fallback only if `related` is omitted).
+- `related`: list of related item `id`s that explicitly controls the connection edges drawn on the research map.
 
 ### Status values (`status:`)
 - `"published"` (or `"published in journal"`) — shows `Venue, Year` in bold italics (or `Published, Year`)
@@ -41,16 +53,22 @@ Edit `data/coauthors.yaml` and map the co-author's name (matching `data/papers.y
 ```
 
 ## Add a dataset
-Edit `data/datasets.yaml` (automatically included in `05 · Data`):
+Edit `data/datasets.yaml` (automatically included in `03 · Methods & Data` with a `Dataset` badge):
 ```yaml
-- title: "Dataset name"
+- id: "dataset-slug"
+  title: "Dataset name"
+  short_title: "Short Label"
   authors: ["Štěpán Jabůrek"]
   year: 2026
-  field: "Data"
+  field: "Methods & Data"
+  type: "dataset"
   status: "published"
   venue: "Harvard Dataverse"
   link: "https://doi.org/..."
-  description: "One-sentence description."
+  description: "Full description for the table drawer."
+  summary: "One-sentence summary for the research map popover."
+  tags: ["open-data", "parliamentary-text"]
+  related: ["related-paper-id"]
 ```
 
 ## Add an "Other stuff" entry (R Packages or Web Apps)

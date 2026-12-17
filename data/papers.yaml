@@ -1,24 +1,36 @@
-- title: "The Discipline of Office: Government-Opposition Dynamics and the Legitimation of Global Economic Governance"
+- id: "discipline-of-office"
+  title: "The Discipline of Office: Government-Opposition Dynamics and the Legitimation of Global Economic Governance"
+  short_title: "Discipline of Office"
   authors: ["Štěpán Jabůrek", "Michal Parizek"]
   year: 2026
-  field: "International Relations/IPE"
+  field: "Comparative Politics & IR"
   status: "WP"
   venue: ""
   link: ""
   pdf: ""
   image: "images/ios.png"
+  tags: ["IR", "global-governance", "parliamentary-text", "party-competition", "NLP"]
+  related: ["which-dogs-stop-barking", "parlspeech-mt", "authoritarian-legacies-ideology"]
+  summary: "Examines how governing versus opposition status shapes how political parties legitimate or contest international economic organizations in European parliamentary debates."
 
-- title: "Which Dogs Stop Barking? Government Roles and Partisan Communication about the European Union"
+- id: "which-dogs-stop-barking"
+  title: "Which Dogs Stop Barking? Government Roles and Partisan Communication about the European Union"
+  short_title: "Dogs Stop Barking"
   authors: ["Štěpán Jabůrek"]
   year: 2025
-  field: "International Relations/IPE"
+  field: "Comparative Politics & IR"
   status: "WP"
   venue: ""
   link: ""
   pdf: ""
   image: ""
+  tags: ["IR", "EU", "parliamentary-text", "party-competition", "NLP"]
+  related: ["discipline-of-office", "parlspeech-mt", "authoritarian-legacies-ideology"]
+  summary: "Investigates how entering government moderates or reshapes partisan communication about the European Union across parliamentary speeches."
 
-- title: "Political Debates about Ideology under Postcommunism: Salience and Sentiment of the Left and Right in the Czech Parliament, 1993–2023"
+- id: "czech-parliament-ideology"
+  title: "Political Debates about Ideology under Postcommunism: Salience and Sentiment of the Left and Right in the Czech Parliament, 1993–2023"
+  short_title: "Czech Ideology"
   authors: ["Štěpán Jabůrek", "Vojtěch Pohanka", "Jan Vondráček"]
   year: 2025
   field: "Political Ideology"
@@ -27,8 +39,13 @@
   link: ""
   pdf: ""
   image: "images/ideology.jpeg"
+  tags: ["ideology", "Czech-politics", "parliamentary-text", "NLP", "party-competition"]
+  related: ["authoritarian-legacies-ideology", "czech-parliamentary-speeches"]
+  summary: "Tracks the changing salience and sentiment of left–right ideological labels across three decades of postcommunist Czech parliamentary debates."
 
-- title: "Authoritarian Legacies and Symbolic–Operational Ideology (In)Congruence in Parliamentary Debates"
+- id: "authoritarian-legacies-ideology"
+  title: "Authoritarian Legacies and Symbolic–Operational Ideology (In)Congruence in Parliamentary Debates"
+  short_title: "Authoritarian Legacies"
   authors: ["Lukas Warode", "Štěpán Jabůrek", "Vojtěch Pohanka", "Jan Vondráček"]
   year: 2026
   field: "Political Ideology"
@@ -37,18 +54,28 @@
   link: ""
   pdf: ""
   image: ""
+  tags: ["ideology", "comparative-politics", "parliamentary-text", "scaling", "NLP"]
+  related: ["czech-parliament-ideology", "parlspeech-mt", "beyond-reliability", "discipline-of-office", "which-dogs-stop-barking"]
+  summary: "Compares symbolic ideological self-identification against operational policy discourse across European parliaments with differing authoritarian legacies."
 
-- title: "Beyond Reliability: Practical Equivalence of Downstream Inferences in Machine-Translated Political Text"
+- id: "beyond-reliability"
+  title: "Beyond Reliability: Practical Equivalence of Downstream Inferences in Machine-Translated Political Text"
+  short_title: "Beyond Reliability"
   authors: ["Štěpán Jabůrek", "Lukas Warode", "Adam Černý"]
   year: 2026
-  field: "Methods"
+  field: "Methods & Data"
   status: "WP"
   venue: ""
   link: ""
   pdf: ""
   image: "images/transl.png"
+  tags: ["NLP", "machine-translation", "parliamentary-text", "scaling", "methodology"]
+  related: ["parlspeech-mt", "authoritarian-legacies-ideology", "bayesian-divide", "quantum-social-science"]
+  summary: "Evaluates whether machine-translated political text preserves downstream substantive inferences beyond standard reliability metrics."
 
-- title: "The Bayesian Divide in Political Science"
+- id: "bayesian-divide"
+  title: "The Bayesian Divide in Political Science"
+  short_title: "Bayesian Divide"
   authors: ["Štěpán Jabůrek"]
   year: 2026
   field: "Science of Science"
@@ -57,8 +84,13 @@
   link: ""
   pdf: ""
   image: ""
+  tags: ["Bayesian", "meta-science", "methodology", "text-as-data"]
+  related: ["quantum-social-science", "beyond-reliability"]
+  summary: "Maps the uneven adoption, methodological divides, and citation patterns of Bayesian statistical modeling across political science subfields."
 
-- title: "Conceptual Review of Quantum Social Science: Familiar Old Wine in New Bottles?"
+- id: "quantum-social-science"
+  title: "Conceptual Review of Quantum Social Science: Familiar Old Wine in New Bottles?"
+  short_title: "Quantum Social Science"
   authors: ["Jakub Tesař", "Michael Schnabel", "Štěpán Jabůrek"]
   year: 2025
   field: "Science of Science"
@@ -67,3 +99,6 @@
   link: ""
   pdf: ""
   image: "images/qss.png"
+  tags: ["meta-science", "IR", "methodology", "text-as-data"]
+  related: ["bayesian-divide", "beyond-reliability"]
+  summary: "Critically evaluates the conceptual claims and analytical value added by quantum social science relative to established social-scientific frameworks."

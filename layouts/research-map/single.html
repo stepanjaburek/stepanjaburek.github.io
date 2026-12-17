@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="page-content rmap-standalone-page">
+  <div class="rmap-standalone-head">
+    <div class="rmap-standalone-top">
+      <h1 class="page-title">Research Map</h1>
+      <a class="rmap-back-link" href="{{ "/research/" | relURL }}">← Back to Research list</a>
+    </div>
+    <p class="rmap-standalone-subtitle">
+      Interactive overview of papers and datasets across fields, time, and co-authors. Hover any item to trace conceptual and data links, or click to inspect details.
+    </p>
+  </div>
+  {{ partial "research-map.html" (dict "Page" . "Mode" "standalone") }}
+</section>
+{{ end }}

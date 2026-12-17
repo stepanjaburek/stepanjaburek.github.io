@@ -1,6 +1,10 @@
 {{ define "main" }}
 <section class="page-content research-page">
-  <h1 class="page-title">Research</h1>
+  <div class="research-page-head">
+    <h1 class="page-title">Research</h1>
+    <a class="research-map-expand-link" href="{{ "/research-map/" | relURL }}" title="Open full-width Research Map">Full-width map ↗</a>
+  </div>
+  {{ partial "research-map.html" (dict "Page" . "Mode" "embedded") }}
   {{ partial "research-sections.html" . }}
 </section>
 {{ end }}

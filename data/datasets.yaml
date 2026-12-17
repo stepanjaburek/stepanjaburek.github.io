@@ -1,17 +1,29 @@
-- title: "Machine-translated ParlSpeech V2 dataset: Full-text corpora of 3.5 million parliamentary speeches from seven countries translated into English"
+- id: "parlspeech-mt"
+  title: "Machine-translated ParlSpeech V2 dataset: Full-text corpora of 3.5 million parliamentary speeches from seven countries translated into English"
+  short_title: "ParlSpeech MT"
   authors: ["Štěpán Jabůrek", "Adam Černý", "Christian Rauh", "Jan Schwalbach"]
   year: 2026
-  field: "Data"
+  field: "Methods & Data"
+  type: "dataset"
   status: "published"
   venue: "Harvard Dataverse"
   link: "https://doi.org/10.7910/DVN/FNJCSB"
   description: ""
+  tags: ["open-data", "parliamentary-text", "machine-translation", "NLP"]
+  related: ["beyond-reliability", "discipline-of-office", "which-dogs-stop-barking", "authoritarian-legacies-ideology", "czech-parliamentary-speeches"]
+  summary: "Provides an open English-translated corpus of 3.5 million parliamentary speeches across seven European democracies for comparative text-as-data research."
 
-- title: "Czech Parliamentary Speeches Dataset 2016–2023: Full transcripts of plenary speeches from the Chamber of Deputies"
+- id: "czech-parliamentary-speeches"
+  title: "Czech Parliamentary Speeches Dataset 2016–2023: Full transcripts of plenary speeches from the Chamber of Deputies"
+  short_title: "Czech Speeches Data"
   authors: ["Štěpán Jabůrek"]
   year: 2024
-  field: "Data"
+  field: "Methods & Data"
+  type: "dataset"
   status: "published"
   venue: "Harvard Dataverse"
   link: "https://doi.org/10.7910/DVN/FOQUZF"
   description: ""
+  tags: ["open-data", "parliamentary-text", "Czech-politics", "NLP"]
+  related: ["czech-parliament-ideology", "parlspeech-mt"]
+  summary: "Publishes full plenary speech transcripts from the Czech Chamber of Deputies (2016–2023) structured for computational political text analysis."

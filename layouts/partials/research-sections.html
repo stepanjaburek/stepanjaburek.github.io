@@ -2,24 +2,23 @@
 {{- $datasets := default (slice) hugo.Data.datasets -}}
 
 {{- $fields := slice
-  (dict "id" "ir-ipe" "num" "01" "fields" (slice "International Relations/IPE" "IR/IPE" "IPE") "title" "International Relations/IPE")
+  (dict "id" "comparative-politics-ir" "num" "01" "fields" (slice "Comparative Politics & IR" "IR" "Comparative Politics" "International Relations/IPE" "IR/IPE" "IPE" "EU/IR") "title" "Comparative Politics & IR")
   (dict "id" "political-ideology" "num" "02" "fields" (slice "Political Ideology") "title" "Political Ideology")
-  (dict "id" "methods" "num" "03" "fields" (slice "Methods") "title" "Methods")
+  (dict "id" "methods-data" "num" "03" "fields" (slice "Methods & Data" "Methods" "Data") "title" "Methods & Data")
   (dict "id" "science-of-science" "num" "04" "fields" (slice "Science of Science") "title" "Science of Science")
-  (dict "id" "data" "num" "05" "fields" (slice "Data") "title" "Data")
 -}}
 
 <div class="imas-research-index">
   {{- range $f := $fields -}}
     {{- $items := where $papers "field" "in" $f.fields -}}
-    {{- if eq $f.id "data" -}}
+    {{- if eq $f.id "methods-data" -}}
       {{- range $datasets -}}
-        {{- $items = $items | append . -}}
+        {{- $items = $items | append (merge . (dict "_is_dataset" true)) -}}
       {{- end -}}
     {{- end -}}
     {{- $count := len $items -}}
     {{- if gt $count 0 -}}
-      <div class="minimal-section" id="field-{{ $f.id }}">
+      <div class="minimal-section" id="field-{{ $f.id }}" data-field="{{ $f.title }}">
         <div class="section-head">
           <h3 class="section-label"><span class="section-num">{{ $f.num }}</span> &middot; {{ $f.title }}</h3>
           <span class="section-meta">{{ $count }} {{ if eq $count 1 }}Item{{ else }}Items{{ end }}</span>
@@ -34,7 +33,9 @@
             {{- $summary := default .description .abstract -}}
             {{- $hasDrawer := ne (default "" $summary) "" -}}
             {{- $hasLinks := or $hasDrawer .pdf .link .doi .code -}}
-            <article class="writing-row">
+            {{- $isDataset := or (default false ._is_dataset) (eq (lower (default "" .type)) "dataset") -}}
+            {{- $itemId := default (urlize .title) .id -}}
+            <article class="writing-row" id="item-{{ $itemId }}" data-item-id="{{ $itemId }}"{{ if $isDataset }} data-item-type="dataset"{{ end }}>
               <div class="writing-main research-grid {{ if $hasDrawer }}has-abstract{{ end }}" {{ if $hasDrawer }}onclick="if(!event.target.closest('a')){this.closest('.writing-row').classList.toggle('expanded');}"{{ end }}>
                 <div class="writing-title-col">
                   <div class="writing-title">
@@ -48,6 +49,9 @@
                     {{- if .job_market_paper -}}
                       <span class="item-badge">Job Market Paper</span>
                     {{- end -}}
+                    {{- if $isDataset -}}
+                      <span class="item-badge">Dataset</span>
+                    {{- end -}}
                   </div>
                   {{- if $hasLinks -}}
                     <div class="inline-links-bar">
@@ -58,7 +62,7 @@
                         <a class="inline-link" href="{{ . | relURL }}" target="_blank">PDF ↗</a>
                       {{- end -}}
                       {{- with .link -}}
-                        <a class="inline-link" href="{{ . }}" rel="noopener" target="_blank">{{ if eq $f.id "data" }}Dataverse / Link ↗{{ else }}Link ↗{{ end }}</a>
+                        <a class="inline-link" href="{{ . }}" rel="noopener" target="_blank">{{ if $isDataset }}Dataverse / Link ↗{{ else }}Link ↗{{ end }}</a>
                       {{- end -}}
                       {{- with .doi -}}
                         <a class="inline-link" href="{{ . }}" rel="noopener" target="_blank">DOI ↗</a>

@@ -1,0 +1,59 @@
+{{- $ctx := . -}}
+{{- $page := . -}}
+{{- $mode := "embedded" -}}
+{{- if reflect.IsMap . -}}
+  {{- $page = .Page -}}
+  {{- $mode = default "embedded" .Mode -}}
+{{- end -}}
+
+{{- $rmapCSS := resources.Get "css/research-map.css" | resources.Minify | resources.Fingerprint -}}
+{{- $rmapJS := resources.Get "js/research-map.js" | resources.Minify | resources.Fingerprint -}}
+
+{{- $payload := dict
+  "me" (default "Štěpán Jabůrek" $page.Site.Params.author)
+  "baseUrl" ("/" | relURL)
+  "researchUrl" ("/research/" | relURL)
+  "context" $mode
+  "papers" (default (slice) hugo.Data.papers)
+  "datasets" (default (slice) hugo.Data.datasets)
+  "coauthors" (default (dict) hugo.Data.coauthors)
+-}}
+
+<link rel="stylesheet" href="{{ $rmapCSS.RelPermalink }}" integrity="{{ $rmapCSS.Data.Integrity }}">
+
+<div class="rmap-widget rmap-widget--{{ $mode }}" data-rmap-context="{{ $mode }}">
+  <div class="rmap-toolbar">
+    <div class="rmap-toolbar-left">
+      <span class="rmap-kicker">Research Map</span>
+      <span class="rmap-stats" aria-live="polite"></span>
+      <div class="rmap-active-filter" hidden></div>
+    </div>
+    <div class="rmap-modes" role="tablist" aria-label="Research visualization view">
+      <button type="button" class="rmap-mode-btn is-active" data-mode="map" role="tab" aria-selected="true">Map</button>
+      <button type="button" class="rmap-mode-btn" data-mode="timeline" role="tab" aria-selected="false">Timeline</button>
+      <button type="button" class="rmap-mode-btn" data-mode="coauthors" role="tab" aria-selected="false">Co-authors</button>
+    </div>
+  </div>
+
+  <div class="rmap-stage">
+    <svg class="rmap-svg" role="img" aria-label="Interactive research map, timeline, and co-author network"></svg>
+  </div>
+
+  <div class="rmap-popover" role="dialog" aria-modal="false" aria-hidden="true"></div>
+
+  <div class="rmap-mobile" aria-label="Compact research overview"></div>
+
+  <div class="rmap-footer">
+    <div class="rmap-legend" aria-label="Node legend">
+      <span class="rmap-legend-item"><span class="rmap-legend-swatch rmap-legend-swatch--pub"></span>Published</span>
+      <span class="rmap-legend-item"><span class="rmap-legend-swatch rmap-legend-swatch--rev"></span>Revisions</span>
+      <span class="rmap-legend-item"><span class="rmap-legend-swatch rmap-legend-swatch--wp"></span>Working Paper</span>
+      <span class="rmap-legend-item"><span class="rmap-legend-swatch rmap-legend-swatch--data"></span>Dataset</span>
+    </div>
+    <span class="rmap-hint">Hover to trace links · Click any node for details</span>
+  </div>
+
+  <script type="application/json" id="research-map-data">{{ $payload | jsonify | safeJS }}</script>
+</div>
+
+<script defer src="{{ $rmapJS.RelPermalink }}" integrity="{{ $rmapJS.Data.Integrity }}"></script>
