@@ -1,6 +1,6 @@
 - id: "discipline-of-office"
-  title: "The Discipline of Office: Government-Opposition Dynamics and the Legitimation of Global Economic Governance"
-  short_title: "Discipline of Office"
+  title: "How Governing Changes Elite Stances and Justifications of Global Economic Governance"
+  short_title: "Global Economic Governance"
   authors: ["Štěpán Jabůrek", "Michal Parizek"]
   year: 2026
   field: "Comparative Politics & IR"
@@ -14,8 +14,8 @@
   summary: "Examines how governing versus opposition status shapes how political parties legitimate or contest international economic organizations in European parliamentary debates."
 
 - id: "which-dogs-stop-barking"
-  title: "Which Dogs Stop Barking? Government Roles and Partisan Communication about the European Union"
-  short_title: "Dogs Stop Barking"
+  title: "The Constraints of Governing: Ministers, Backbenchers, and Contestation of the European Union"
+  short_title: "Constraints of Governing"
   authors: ["Štěpán Jabůrek"]
   year: 2025
   field: "Comparative Politics & IR"
@@ -74,8 +74,8 @@
   summary: "Evaluates whether machine-translated political text preserves downstream substantive inferences beyond standard reliability metrics."
 
 - id: "bayesian-divide"
-  title: "The Bayesian Divide in Political Science"
-  short_title: "Bayesian Divide"
+  title: "How Empirical Political Science Never Went Bayesian"
+  short_title: "Never Went Bayesian"
   authors: ["Štěpán Jabůrek"]
   year: 2026
   field: "Science of Science"
